@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border-subtle: rgba(226, 232, 240, 0.85);
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family:
+      "Segoe UI Variable",
+      "Microsoft YaHei UI",
+      "Microsoft YaHei",
+      "PingFang SC",
+      "Noto Sans CJK SC",
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.calm-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+}
+
+.calm-surface {
+  background-color: var(--surface-canvas);
+}
+
+/* Optional privacy blur guard (only active when user enables blur_sensitive_thumbnails) */
+.sensitive-blur {
+  filter: blur(18px) saturate(0.75);
+  transform: scale(1.12);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.sensitive-revealed {
+  filter: none;
+  transform: scale(1);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+/* Clean subtle scrollbars on Windows */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
