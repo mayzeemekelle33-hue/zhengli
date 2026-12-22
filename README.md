@@ -46,3 +46,17 @@ strata launch --family qwen4-35b-a3b --model UD-IQ3_XXS --data-dir "D:\Strata-da
 - `uv run zhengli maintain` — prune orphaned cached thumbnails and optimize/VACUUM the SQLite FTS5 database
 
 Windows users can also double-click `start-zhengli.bat` (browser UI) or `start-tray.bat` (system tray) — both automatically check `127.0.0.1:8080` and launch headless `strata serve --offline` if an installed Strata model profile is present. You can also start/stop Strata with one click inside the web UI's **Settings** or **Dashboard** banner.
+
+## Key Features (v0.11)
+
+- **Full-Disk Progressive Analysis**: Pass 1 space census, Pass 2 exact deduplication (Size-First + 3-point `blake2b` + SHA-256 + Merkle duplicate folders), Pass 3A fast tagging, Pass 3S lightweight ONNX semantic indexing, and Pass 3B `2×2` VLM visual grid batching.
+- **Dual Lightweight ONNX Semantic Engine**: `SigLIP2` + `BGE-small-zh-v1.5` with `sqlite-vec` hybrid RRF search, image-to-image lookup, burst clustering, and automatic DirectML/CPU VRAM yielding.
+- **Multi-Frame Video Content Tagging (`Pass 3V`)**: Fast 4-frame `SigLIP2` temporal tagging and deep 6-frame timestamped storyboard VLM analysis (`Strata 35B`), automatic camera-prefix stripping, content-first date-last renaming, and 7 canonical video theme buckets.
+- **Safe Archive & Built-in Previewer**: Same-volume `.zhengli-quarantine` zero-copy quarantine, one-click undo, `send2trash` recycling, `mtime`/`ctime` preservation, and built-in preview for images, video (HTTP Range 206), audio, PDF, Office docs, text, and archives.
+
+## 社区共创计划 / Roadmap & Contributing
+
+Zhengli is now open source and welcoming collaborators!
+
+- 🗺️ **[ROADMAP.md](./ROADMAP.md)** — 当前已完成里程碑与开放共创方向（跨平台打包、视频 ASR 字幕、分类预设生态、UI/A11y 与超大盘性能调优）
+- 🤝 **[CONTRIBUTING.md](./CONTRIBUTING.md)** — 本地开发环境、离线安全原则、测试命令与 PR 提交流程
